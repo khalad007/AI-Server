@@ -34,3 +34,14 @@ def stage2b_tile(bid, tid, C, A, B, sA, sB):
     rows, cols = tile_position(tid)
     part = (sA[rows, :][:, :, None] * sB[:, cols][None, :, :]).sum(axis=1)
     C[np.ix_(row0 + rows, col0 + cols)] += part
+
+
+def stage3_double_buffer(cur, nxt, tiles):
+    """Compute the tile in cur while the next tile is copied into nxt."""
+    cur.start_load(tiles[0])
+    for t in range(len(tiles)):
+        if t + 1 < len(tiles):
+            nxt.start_load(tiles[t + 1])  # start moving, do not wait
+        cur.wait()                        # current tile must have arrived
+        cur.compute()
+        cur, nxt = nxt, cur               # swap buffers
