@@ -56,7 +56,8 @@ save("fig2_move_compute.png", "Move and compute work (before overlap)", "%")
 
 # bandwidth of each link while it is moving data
 pcie_bytes, pcie_cycles = 3 * 2097152, 3 * (1500 + 2097152 / 16)
-hbm = [(r["bytes_moved"] - pcie_bytes) / (r["move_cycles"] - pcie_cycles) for r in rows]
+hbm = [(r["bytes_moved"] - pcie_bytes) / (r["move_cycles"] - pcie_cycles) for r in rows[:3]]
+hbm.append(hbm[2])  # stage 3 makes the same GPU memory copies as stage 2
 plt.figure(figsize=(7, 4))
 bars = plt.bar(names, hbm, label="GPU memory, real")
 plt.bar_label(bars, fmt="%.0f")

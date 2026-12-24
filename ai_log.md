@@ -18,3 +18,4 @@ I did not modify the AI's code. The code, figures and report draft listed below 
 | Step 7: results and figures | make_results.py, which creates results.csv and three figures | Nothing. I ran it |
 | Step 8: lab report | Full report draft in Word and PDF | Nothing in the text, apart from adding my name and student ID |
 | GitHub commit messages and AI log | Git commands, commit messages and this log | Nothing |
+| Teacher said the 70% target counts all moves; we had 46.5% | New run_stage3.py that also overlaps PCIe and C write-back, updated make_results.py and report (77.8%) | Used as given, following the teacher's feedback |
